@@ -24,7 +24,18 @@ body {
   font-size: 20px;
 }
 
-.app__placeholder {
+.app__status {
   color: $muted;
   font-size: 14px;
+
+  &--error {
+    color: #b91c1c;
+  }
+}
+
+.app__document {
+  display: block;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 16px;
 }

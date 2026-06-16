@@ -1,41 +1,30 @@
-$page-padding: 16px;
-$muted: #6b7280;
+@use './fonts';
+@use '@amboss/design-system/build/scss/variables' as *;
+@use '@amboss/design-system/build/scss/light' as light;
+
+// The $color* tokens above are `var(--color-*)` references; the design-system's
+// React ThemeProvider does NOT emit those custom properties, so define the
+// light theme on :root here so they resolve at runtime.
+:root {
+  @include light.ds-theme-light;
+}
 
 html,
 body {
   margin: 0;
   padding: 0;
   -webkit-text-size-adjust: 100%;
-  font-family:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
-    sans-serif;
+  background-color: $colorBackgroundPrimary;
 }
 
-.app {
-  padding: $page-padding;
+.app-safe-area {
+  padding: $sizeSpacingM;
   // respect iOS safe areas in the WebView
-  padding-top: max(#{$page-padding}, env(safe-area-inset-top));
-  padding-bottom: max(#{$page-padding}, env(safe-area-inset-bottom));
-  line-height: 1.5;
-}
-
-.app__title {
-  margin: 0 0 8px;
-  font-size: 20px;
-}
-
-.app__status {
-  color: $muted;
-  font-size: 14px;
-
-  &--error {
-    color: #b91c1c;
-  }
+  padding-top: max(#{$sizeSpacingM}, env(safe-area-inset-top));
+  padding-bottom: max(#{$sizeSpacingM}, env(safe-area-inset-bottom));
 }
 
 .app__document {
-  display: block;
+  // the article is a raw string whose newlines/bullets are meaningful
   white-space: pre-wrap;
-  word-break: break-word;
-  font-size: 16px;
 }

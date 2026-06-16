@@ -1,0 +1,30 @@
+$page-padding: 16px;
+$muted: #6b7280;
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  -webkit-text-size-adjust: 100%;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+}
+
+.app {
+  padding: $page-padding;
+  // respect iOS safe areas in the WebView
+  padding-top: max(#{$page-padding}, env(safe-area-inset-top));
+  padding-bottom: max(#{$page-padding}, env(safe-area-inset-bottom));
+  line-height: 1.5;
+}
+
+.app__title {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.app__placeholder {
+  color: $muted;
+  font-size: 14px;
+}

@@ -1,0 +1,615 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CPLBridge API Schema",
+  "type": "object",
+  "properties": {
+    "_type":      { "type": "string" }
+  },
+  "$comment": "_type is used by clients for parsing to the correct type.",
+  "required": ["_type"],
+  "oneOf": [
+    { "$ref": "#/$defs/Request" },
+    { "$ref": "#/$defs/Response" }
+  ],
+
+  "$defs": {
+    "Request": {
+      "oneOf": [
+        { "$ref": "#/$defs/NativeRequest" },
+        { "$ref": "#/$defs/WebRequest" }
+      ]
+    },
+
+    "Response": {
+      "description": "Note that AckResponse and ErrorResponse can come from Native or Web",
+      "oneOf": [
+        { "$ref": "#/$defs/NativeResponse" },
+        { "$ref": "#/$defs/WebResponse" },
+        { "$ref": "#/$defs/AckResponse" },
+        { "$ref": "#/$defs/ErrorResponse" }
+      ]
+    },
+
+    "WebRequest": {
+      "description": "Requests are initiated by Javascript code to the native app, via a Promise.",
+      "oneOf": [
+        { "$ref": "#/$defs/WebRequest_RichTextDocument" },
+        { "$ref": "#/$defs/WebRequest_ShowBonus" },
+        { "$ref": "#/$defs/WebRequest_OpenArticle" },
+        { "$ref": "#/$defs/WebRequest_OpenSharedNotes" },
+        { "$ref": "#/$defs/WebRequest_ShowImageGallery" },
+        { "$ref": "#/$defs/WebRequest_Init" },
+        { "$ref": "#/$defs/WebRequest_ShowTable" },
+        { "$ref": "#/$defs/WebRequest_CloseBonus" },
+        { "$ref": "#/$defs/WebRequest_CommitFeedback" },
+        { "$ref": "#/$defs/WebRequest_EditPersonalNote" },
+        { "$ref": "#/$defs/WebRequest_SendMessageToUser" },
+        { "$ref": "#/$defs/WebRequest_ShowVideo" },
+        { "$ref": "#/$defs/WebRequest_SectionOpenChanged" },
+        { "$ref": "#/$defs/WebRequest_BlurredTrademarkTapped" },
+        { "$ref": "#/$defs/WebRequest_DosageTapped" },
+        { "$ref": "#/$defs/WebRequest_AllSectionsOpened" },
+        { "$ref": "#/$defs/WebRequest_AllSectionsClosed" },
+        { "$ref": "#/$defs/WebRequest_PhysicianModeActivated" },
+        { "$ref": "#/$defs/WebRequest_PhysicianModeDeactivated" }
+      ]
+    },
+
+    "NativeResponse": {
+      "description": "NativeResponses are native app's responses to WebRequests",
+      "oneOf": [
+        { "$ref": "#/$defs/NativeResponse_RichTextDocument" }
+      ]
+    },
+
+    "NativeRequest": {
+      "description": "NativeRequests are calls from the native app to the JS code.",
+      "oneOf": [
+        { "$ref": "#/$defs/NativeRequest_ScrollToAnchor" },
+        { "$ref": "#/$defs/NativeRequest_SetAllSectionsOpen" },
+        { "$ref": "#/$defs/NativeRequest_SetHighlightingMode" },
+        { "$ref": "#/$defs/NativeRequest_GetModes" },
+        { "$ref": "#/$defs/NativeRequest_SetHighYieldMode" },
+        { "$ref": "#/$defs/NativeRequest_SetPhysikumFocusMode" },
+        { "$ref": "#/$defs/NativeRequest_SetLearningRadarMode" },
+        { "$ref": "#/$defs/NativeRequest_SetPhysicianMode" },
+        { "$ref": "#/$defs/NativeRequest_SetStudyObjectives" },
+        { "$ref": "#/$defs/NativeRequest_SetPersonalNotes" },
+        { "$ref": "#/$defs/NativeRequest_SetFontSize" },
+        { "$ref": "#/$defs/NativeRequest_SetSharedNotes" },
+        { "$ref": "#/$defs/NativeRequest_SetWrongAnsweredQuestions" },
+        { "$ref": "#/$defs/NativeRequest_SetTrademarksVisible" },
+        { "$ref": "#/$defs/NativeRequest_SetDosagesVisible" },
+        { "$ref": "#/$defs/NativeRequest_GetAvailableIds" }
+      ]
+    },
+
+    "WebResponse" : {
+      "description": "WebResponses are Web's responses to NativeRequests",
+      "oneOf": [
+        { "$ref":  "#/$defs/WebResponse_GetModes" },
+        { "$ref":  "#/$defs/WebResponse_SetStudyObjectives" },
+        { "$ref":  "#/$defs/WebResponse_GetAvailableIds" }
+      ]
+    },
+
+    "WebRequest_DosageTapped": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "webRequest_DosageTapped" },
+        "dosageId": { "type": "string" }
+      },
+      "required": ["_type", "dosageId"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "WebRequest_BlurredTrademarkTapped": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "webRequest_BlurredTrademarkTapped" }
+      },
+      "required": ["_type"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "WebRequest_SectionOpenChanged": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "webRequest_SectionOpenChanged" },
+        "anchor": { "type": "string" },
+        "sectionTitle": { "type": "string" },
+        "isOpen": { "type": "boolean" }
+      },
+      "required": ["_type", "anchor", "sectionTitle", "isOpen"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "WebRequest_ShowVideo": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "webRequest_ShowVideo" },
+        "videoType": {
+          "type": "string",
+          "enum": ["youtube", "vimeo", "unknown"]
+        },
+        "videoId": { "type": "string" }
+      },
+      "required": ["_type", "videoType", "videoId"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "WebRequest_SendMessageToUser": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "webRequest_SendMessageToUser" },
+        "userId": { "type": "string" }
+      },
+      "required": ["_type", "userId"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "WebRequest_EditPersonalNote": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "webRequest_EditPersonalNote" },
+        "section": {
+          "type": "string",
+          "$comment": "TODO: enumerate when canonical section taxonomy is confirmed"
+        }
+      },
+      "required": ["_type", "section"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "WebRequest_CommitFeedback": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "webRequest_CommitFeedback" },
+        "modelId": { "type": "string" },
+        "modelVersion": { "type": ["integer", "null"] }
+      },
+      "required": ["_type", "modelId", "modelVersion"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "WebRequest_CloseBonus": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "webRequest_CloseBonus" }
+      },
+      "required": ["_type"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "WebRequest_ShowTable": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "webRequest_ShowTable" },
+        "html": { "type": "string" }
+      },
+      "required": ["_type", "html"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "WebRequest_Init": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "webRequest_Init" }
+      },
+      "required": ["_type"],
+      "additionalProperties": false,
+      "$comment": "Sent by the web renderer when it is ready to receive messages. response types: AckResponse, ErrorResponse"
+    },
+
+    "WebRequest_RichTextDocument": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "webRequest_RichTextDocument" }
+      },
+      "required": ["_type"],
+      "additionalProperties": false,
+      "$comment": "response types: NativeResponse_RichTextDocument, ErrorResponse"
+    },
+
+    "WebRequest_ShowBonus": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "webRequest_ShowBonus" },
+        "encodedHtml": { "type": "string" },
+        "tooltipType": { "type": ["string", "null"] }
+      },
+      "required": ["_type", "encodedHtml", "tooltipType"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "WebRequest_OpenArticle": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "webRequest_OpenArticle" },
+        "articleId": { "type": "string" },
+        "anchor": { "type": "string" },
+        "source": { "type": "string" }
+      },
+      "required": ["_type", "articleId", "anchor", "source"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "WebRequest_OpenSharedNotes": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "webRequest_OpenSharedNotes" }
+      },
+      "required": ["_type"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "WebRequest_ShowImageGallery": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "webRequest_ShowImageGallery" },
+        "galleryId": { "type": "string" },
+        "imageIndex": { "type": "integer" }
+      },
+      "required": ["_type", "galleryId", "imageIndex"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "WebRequest_AllSectionsOpened": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "webRequest_AllSectionsOpened" }
+      },
+      "required": ["_type"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "WebRequest_AllSectionsClosed": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "webRequest_AllSectionsClosed" }
+      },
+      "required": ["_type"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "WebRequest_PhysicianModeActivated": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "webRequest_PhysicianModeActivated" }
+      },
+      "required": ["_type"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "WebRequest_PhysicianModeDeactivated": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "webRequest_PhysicianModeDeactivated" }
+      },
+      "required": ["_type"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "AckResponse": {
+      "description": "An AckResponse can be a native -> web or a web -> native message",
+      "type": "object",
+      "properties": {
+        "_type": { "const": "ackResponse" }
+      },
+      "required": ["_type"],
+      "additionalProperties": false
+    },
+
+    "ErrorResponse": {
+      "description": "An ErrorResponse can be a native -> web or a web -> native message",
+      "type": "object",
+      "properties": {
+        "_type": { "const": "errorResponse" },
+        "code": {
+          "type": "string",
+          "enum": ["NOT_FOUND", "UNSUPPORTED_OPERATION", "INTERNAL_ERROR", "UNKNOWN"]
+        },
+        "message": { "type": ["string", "null"] }
+      },
+      "required": ["_type", "code", "message"],
+      "additionalProperties": false
+    },
+
+    "NativeResponse_RichTextDocument": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "nativeResponse_RichTextDocument" },
+        "document": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": ["_type", "document"],
+      "additionalProperties": false
+    },
+
+    "NativeRequest_ScrollToAnchor": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "nativeRequest_ScrollToAnchor" },
+        "anchor": { "type": "string" },
+        "question": { "type": ["string", "null"] }
+      },
+      "required": ["_type", "anchor", "question"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "NativeRequest_SetAllSectionsOpen": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "nativeRequest_SetAllSectionsOpen" },
+        "isOpen": { "type": "boolean" }
+      },
+      "required": ["_type", "isOpen"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "NativeRequest_SetHighlightingMode": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "nativeRequest_SetHighlightingMode" },
+        "isOn": { "type": "boolean" }
+      },
+      "required": ["_type", "isOn"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "NativeRequest_GetModes": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "nativeRequest_GetModes" }
+      },
+      "required": ["_type"],
+      "additionalProperties": false,
+      "$comment": "response types: WebResponse_GetModes, ErrorResponse"
+    },
+
+    "NativeRequest_SetDosagesVisible": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "nativeRequest_SetDosagesVisible" },
+        "isVisible": { "type": "boolean" }
+      },
+      "required": ["_type", "isVisible"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "NativeRequest_SetTrademarksVisible": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "nativeRequest_SetTrademarksVisible" },
+        "isVisible": { "type": "boolean" }
+      },
+      "required": ["_type", "isVisible"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "NativeRequest_SetWrongAnsweredQuestions": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "nativeRequest_SetWrongAnsweredQuestions" },
+        "questionIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["_type", "questionIds"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "NativeRequest_SetSharedNotes": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "nativeRequest_SetSharedNotes" },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "section": {
+                "type": "string",
+                "$comment": "TODO: enumerate when canonical section taxonomy is confirmed"
+              },
+              "content": { "type": "string" },
+              "modifiedAt": {
+                "type": ["number", "null"],
+                "$comment": "Semantics under review — legacy bridge populated this with current send-time timestamp, not actual modification time"
+              },
+              "author": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "firstName": { "type": "string" },
+                  "lastName": { "type": "string" }
+                },
+                "required": ["id", "firstName", "lastName"],
+                "additionalProperties": false
+              }
+            },
+            "required": ["section", "content", "modifiedAt", "author"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["_type", "notes"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "NativeRequest_SetFontSize": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "nativeRequest_SetFontSize" },
+        "size": { "type": "number" }
+      },
+      "required": ["_type", "size"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "NativeRequest_SetPersonalNotes": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "nativeRequest_SetPersonalNotes" },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "section": {
+                "type": "string",
+                "$comment": "TODO: enumerate when canonical section taxonomy is confirmed (iOS Domain treats this as opaque string)"
+              },
+              "content": { "type": "string" }
+            },
+            "required": ["section", "content"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["_type", "notes"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "NativeRequest_SetStudyObjectives": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "nativeRequest_SetStudyObjectives" },
+        "studyObjectives": {
+          "type": "array",
+          "items": { "type": "string" },
+          "$comment": "TODO: enumerate eids when canonical study-objective set is confirmed (not in iOS Domain — likely owned by content service / web renderer)"
+        }
+      },
+      "required": ["_type", "studyObjectives"],
+      "additionalProperties": false,
+      "$comment": "response types: WebResponse_SetStudyObjectives, ErrorResponse"
+    },
+
+    "NativeRequest_SetPhysicianMode": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "nativeRequest_SetPhysicianMode" },
+        "isOn": { "type": "boolean" }
+      },
+      "required": ["_type", "isOn"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "NativeRequest_SetLearningRadarMode": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "nativeRequest_SetLearningRadarMode" },
+        "isOn": { "type": "boolean" }
+      },
+      "required": ["_type", "isOn"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "NativeRequest_SetPhysikumFocusMode": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "nativeRequest_SetPhysikumFocusMode" },
+        "isOn": { "type": "boolean" }
+      },
+      "required": ["_type", "isOn"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "NativeRequest_SetHighYieldMode": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "nativeRequest_SetHighYieldMode" },
+        "isOn": { "type": "boolean" }
+      },
+      "required": ["_type", "isOn"],
+      "additionalProperties": false,
+      "$comment": "response types: AckResponse, ErrorResponse"
+    },
+
+    "NativeRequest_GetAvailableIds": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "nativeRequest_GetAvailableIds" }
+      },
+      "required": ["_type"],
+      "additionalProperties": false,
+      "$comment": "Native asks the renderer for the list of element ids present in the rendered document, used to validate anchor ids before navigating. response types: WebResponse_GetAvailableIds, ErrorResponse"
+    },
+
+    "WebResponse_GetModes": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "webResponse_GetModes" },
+        "modes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": ["_type", "modes"],
+      "additionalProperties": false
+    },
+
+    "WebResponse_SetStudyObjectives": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "webResponse_SetStudyObjectives" },
+        "appliedObjectives": {
+          "type": "array",
+          "items": { "type": "string" },
+          "$comment": "Subset of the requested studyObjectives that the renderer recognised and applied. JS module only applies objectives it knows (e.g. step-1, step-2, usmle-gs and study-objective-* aliases) and returns just those."
+        }
+      },
+      "required": ["_type", "appliedObjectives"],
+      "additionalProperties": false
+    },
+
+    "WebResponse_GetAvailableIds": {
+      "type": "object",
+      "properties": {
+        "_type": { "const": "webResponse_GetAvailableIds" },
+        "ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["_type", "ids"],
+      "additionalProperties": false
+    }
+
+  }
+}
